@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>เซอร์ไพรส์วันเกิด</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: 'Baloo 2', cursive, Arial, sans-serif;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  /* หน้าต้อนรับ */
+  #welcome {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  #welcome h1 {
+    font-size: 3em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  }
+
+  #surprize-btn {
+    font-size: 1.5em;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 12px;
+    background: #ff3864;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255,56,100,0.6);
+    transition: background 0.3s ease;
+  }
+
+  #surprize-btn:hover {
+    background: #ff1f4a;
+  }
+
+  /* หน้าเซอร์ไพรส์ ซ่อนตอนแรก */
+  #surprize {
+    display: none;
+  }
+
+  h1.surprise-title {
+    font-size: 3.5em;
+    margin-top: 40px;
+    text-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+  }
+
+  .images {
+    margin-top: 30px;
+  }
+
+  .images img {
+    width: 250px;
+    margin: 10px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    vertical-align: middle;
+  }
+
+  /* ลูกโป่ง */
+  .balloon {
+    position: fixed;
+    bottom: -150px;
+    width: 40px;
+    height: 60px;
+    background-color: red;
+    border-radius: 0 0 20px 20px;
+    opacity: 0.8;
+    animation-name: floatUp;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  .balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    margin-left: -1px;
+    width: 2px;
+    height: 20px;
+    background: #333;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0.8;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* สีลูกโป่งต่างกัน */
+  .color1 { background-color: #ff3864; animation-duration: 8s; left: 10%; }
+  .color2 { background-color: #ff9a9e; animation-duration: 9s; left: 25%; animation-delay: 2s;}
+  .color3 { background-color: #fddb92; animation-duration: 7s; left: 40%; animation-delay: 1s;}
+  .color4 { background-color: #c1fba4; animation-duration: 8.5s; left: 55%; animation-delay: 3s;}
+  .color5 { background-color: #9bf6ff; animation-duration: 9.5s; left: 70%; animation-delay: 1.5s;}
+  .color6 { background-color: #fca311; animation-duration: 8s; left: 85%; animation-delay: 2.5s;}
+
+  /* ดอกไม้โปรย */
+  .flower {
+    position: fixed;
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(circle at center, #fff, #f06);
+    border-radius: 50%;
+    opacity: 0.8;
+    animation-name: flowerFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes flowerFall {
+    0% {transform: translateY(-50px) rotate(0deg); opacity: 1;}
+    100% {transform: translateY(110vh) rotate(360deg); opacity: 0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- หน้าต้อนรับ -->
+<div id="welcome">
+  <h1>กดปุ่ม Surprise เพื่อรับเซอร์ไพรส์!</h1>
+  <button id="surprize-btn">Surprise</button>
+</div>
+
+<!-- หน้าเซอร์ไพรส์ -->
+<div id="surprize">
+  <h1 class="surprise-title">🎂 แก่อีกปีแล้วนะ นกนางอม 🎂</h1>
+  <div class="images">
+    <img src="myphoto.jpg" alt="My Photo" />
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById('surprize-btn');
+  const welcome = document.getElementById('welcome');
+  const surprize = document.getElementById('surprize');
+
+  btn.addEventListener('click', () => {
+    welcome.style.display = 'none';
+    surprize.style.display = 'block';
+
+    // สร้างลูกโป่งและดอกไม้หลังแสดงหน้าเซอร์ไพรส์
+    const colors = ['color1', 'color2', 'color3', 'color4', 'color5', 'color6'];
+    for(let i = 0; i < 30; i++) {
+      let balloon = document.createElement('div');
+      balloon.classList.add('balloon');
+      balloon.classList.add(colors[i % colors.length]);
+      balloon.style.left = (Math.random() * 100) + 'vw';
+      balloon.style.animationDelay = (Math.random() * 5) + 's';
+      balloon.style.animationDuration = (7 + Math.random() * 5) + 's';
+      document.body.appendChild(balloon);
+    }
+
+    for(let i = 0; i < 40; i++) {
+      let flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.style.left = (Math.random() * 100) + 'vw';
+      flower.style.top = (-Math.random() * 100) + 'px';
+      flower.style.animationDuration = (5 + Math.random() * 5) + 's';
+      flower.style.animationDelay = (Math.random() * 5) + 's';
+      flower.style.background = `radial-gradient(circle at center, #fff, hsl(${Math.random()*360}, 100%, 80%))`;
+      flower.style.borderRadius = '50%';
+      document.body.appendChild(flower);
+    }
+
+    // เล่นเพลง
+    let audio = document.createElement('audio');
+    audio.src = "https://www.bensound.com/bensound-music/bensound-littleidea.mp3";
+    audio.autoplay = true;
+    audio.loop = true;
+    document.body.appendChild(audio);
+  });
+</script>
+
+</body>
+</html>
